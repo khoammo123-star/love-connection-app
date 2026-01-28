@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Love Connection - Trò Chơi Cặp Đôi</title>
+    <meta name="description" content="Ứng dụng trò chơi giúp các cặp đôi tăng cường tình cảm">
+    <meta name="theme-color" content="#FF6B9D">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Love Connection">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">💕</span>
+                <span class="logo-text">Love Connection</span>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-card glass-card">
+                    <div class="hearts-animation">
+                        <span class="floating-heart">💖</span>
+                        <span class="floating-heart">💝</span>
+                        <span class="floating-heart">💗</span>
+                    </div>
+                    <h1 class="welcome-title">Chào mừng đến với <span class="highlight">Love Connection</span></h1>
+                    <p class="welcome-subtitle">Khám phá nhau qua những trò chơi thú vị 💑</p>
+
+                    <!-- Couple Names Input -->
+                    <div class="couple-names" id="coupleSetup">
+                        <div class="name-input-group">
+                            <input type="text" id="player1Name" class="name-input" placeholder="Tên người 1 💜"
+                                maxlength="20">
+                            <span class="heart-divider">❤️</span>
+                            <input type="text" id="player2Name" class="name-input" placeholder="Tên người 2 💜"
+                                maxlength="20">
+                        </div>
+                        <button class="btn btn-primary btn-start" id="startBtn">
+                            <span>Bắt đầu hành trình</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Games Menu -->
+            <section class="games-menu hidden" id="gamesMenu">
+                <!-- Streak Display -->
+                <div class="streak-banner glass-card" id="streakBanner">
+                    <div class="streak-info">
+                        <span class="streak-fire">🔥</span>
+                        <span class="streak-count" id="streakCount">0</span>
+                        <span class="streak-label">ngày liên tiếp</span>
+                    </div>
+                    <div class="streak-pet" id="streakPet">🌱</div>
+                </div>
+
+                <!-- Games Grid -->
+                <div class="games-grid">
+                    <!-- Truth or Dare -->
+                    <div class="game-card glass-card" data-game="truth-or-dare">
+                        <div class="game-icon">🔥</div>
+                        <h3 class="game-title">Thật Hay Thách</h3>
+                        <p class="game-desc">Câu hỏi & thử thách cho cặp đôi</p>
+                        <div class="game-badge">Hot</div>
+                    </div>
+
+                    <!-- Would You Rather -->
+                    <div class="game-card glass-card" data-game="would-you-rather">
+                        <div class="game-icon">🤔</div>
+                        <h3 class="game-title">Bạn Chọn Gì?</h3>
+                        <p class="game-desc">2 lựa chọn khó khăn</p>
+                    </div>
+
+                    <!-- Love Quiz -->
+                    <div class="game-card glass-card" data-game="love-quiz">
+                        <div class="game-icon">💝</div>
+                        <h3 class="game-title">Bạn Hiểu Tôi?</h3>
+                        <p class="game-desc">Kiểm tra độ hiểu nhau</p>
+                        <div class="game-badge new">Mới</div>
+                    </div>
+
+                    <!-- Love Garden -->
+                    <div class="game-card glass-card" data-game="love-garden">
+                        <div class="game-icon">🌱</div>
+                        <h3 class="game-title">Vườn Tình Yêu</h3>
+                        <p class="game-desc">Nuôi pet & trồng cây cùng nhau</p>
+                        <div class="game-badge special">⭐</div>
+                    </div>
+
+                    <!-- Love Letter -->
+                    <div class="game-card glass-card" data-game="love-letter">
+                        <div class="game-icon">💌</div>
+                        <h3 class="game-title">Thư Tình</h3>
+                        <p class="game-desc">Viết thư tình cho người yêu</p>
+                        <div class="game-badge new">Mới</div>
+                    </div>
+
+                    <!-- Memory Lane -->
+                    <div class="game-card glass-card" data-game="memory-lane">
+                        <div class="game-icon">📸</div>
+                        <h3 class="game-title">Kỷ Niệm</h3>
+                        <p class="game-desc">Album kỷ niệm cặp đôi</p>
+                    </div>
+
+                    <!-- Couple Challenges -->
+                    <div class="game-card glass-card" data-game="challenges">
+                        <div class="game-icon">🏆</div>
+                        <h3 class="game-title">Thử Thách Hôm Nay</h3>
+                        <p class="game-desc">Thử thách hàng ngày</p>
+                    </div>
+
+                    <!-- Compatibility -->
+                    <div class="game-card glass-card" data-game="compatibility">
+                        <div class="game-icon">📊</div>
+                        <h3 class="game-title">Độ Tương Thích</h3>
+                        <p class="game-desc">Xem thống kê của đôi bạn</p>
+                    </div>
+
+                    <!-- Date Ideas -->
+                    <div class="game-card glass-card" data-game="date-ideas">
+                        <div class="game-icon">💡</div>
+                        <h3 class="game-title">Ý Tưởng Hẹn Hò</h3>
+                        <p class="game-desc">Gợi ý địa điểm hẹn hò</p>
+                        <div class="game-badge new">Mới</div>
+                    </div>
+
+                    <!-- Countdown -->
+                    <div class="game-card glass-card" data-game="countdown">
+                        <div class="game-icon">⏰</div>
+                        <h3 class="game-title">Đếm Ngược</h3>
+                        <p class="game-desc">Đếm ngược ngày đặc biệt</p>
+                    </div>
+
+                    <!-- Spin Wheel -->
+                    <div class="game-card glass-card" data-game="spin-wheel">
+                        <div class="game-icon">🎡</div>
+                        <h3 class="game-title">Vòng Quay</h3>
+                        <p class="game-desc">Quay may mắn quyết định</p>
+                        <div class="game-badge special">⭐</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Screens (will be shown/hidden) -->
+            <section class="game-screen hidden" id="gameScreen">
+                <!-- Dynamic content loaded here -->
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with 💕 for couples</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data/questions.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/games/truth-or-dare.js"></script>
+    <script src="js/games/would-you-rather.js"></script>
+    <script src="js/games/love-quiz.js"></script>
+    <script src="js/games/love-garden.js"></script>
+    <script src="js/games/love-letter.js"></script>
+    <script src="js/games/memory-lane.js"></script>
+    <script src="js/games/date-ideas.js"></script>
+    <script src="js/games/countdown.js"></script>
+    <script src="js/games/spin-wheel.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Register Service Worker for PWA -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('💕 Love Connection ready for offline!'))
+                    .catch(err => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+
+</html>
